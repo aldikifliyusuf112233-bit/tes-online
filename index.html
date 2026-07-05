@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TES ONLINE SPMB SMP IT AL HUDA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Root Variables & Reset --- */
+        :root {
+            --primary-color: #2e7d32;
+            --primary-dark: #1b5e20;
+            --primary-light: #e8f5e9;
+            --text-color: #333333;
+            --text-light: #666666;
+            --background: #f4f7f5;
+            --white: #ffffff;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* --- Global Component Styles --- */
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 40px;
+            width: 100%;
+            max-width: 650px;
+            transition: var(--transition);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* --- Form Styles --- */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        input[type="text"]:focus, select:focus {
+            border-color: var(--primary-color);
+            background-color: var(--primary-light);
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            width: 100%;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background-color: #e0e0e0;
+            color: var(--text-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #d5d5d5;
+        }
+
+        /* --- Quiz Layout & Components --- */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        .timer {
+            font-weight: 600;
+            color: #d32f2f;
+            background: #ffebee;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .q-count {
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .progress-container {
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            height: 8px;
+            width: 100%;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background-color: var(--primary-color);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .category-tag {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .options-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .option-item {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .option-item:hover {
+            border-color: var(--primary-color);
+            background-color: var(--primary-light);
+        }
+
+        .option-item.selected {
+            border-color: var(--primary-color);
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .option-prefix {
+            font-weight: 700;
+            margin-right: 12px;
+        }
+
+        .quiz-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        /* --- Results Styles --- */
+        .result-info {
+            background: var(--primary-light);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .result-row:last-child {
+            margin-bottom: 0;
+            padding-top: 8px;
+            border-top: 1px dashed #b2dfdb;
+        }
+
+        .score-box {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .score-num {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        .score-status {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Status Colors */
+        .status-sangat-baik { color: #2e7d32; }
+        .status-baik { color: #1565c0; }
+        .status-cukup { color: #ef6c00; }
+        .status-pembinaan { color: #c62828; }
+
+        .btn-wa {
+            background-color: #25d366;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-wa:hover {
+            background-color: #128c7e;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .card {
+                padding: 25px 20px;
+            }
+            h2 {
+                font-size: 1.4rem;
+            }
+            .question-text {
+                font-size: 1rem;
+            }
+            .quiz-footer {
+                flex-direction: column-reverse;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="auth-card" class="card">
+        <h2>TES ONLINE SPMB</h2>
+        <div class="subtitle">SMP IT AL HUDA</div>
+        
+        <form id="identity-form" onsubmit="event.preventDefault(); startQuiz();">
+            <div class="form-group">
+                <label for="nama">Nama Lengkap</label>
+                <input type="text" id="nama" placeholder="Masukkan nama lengkap Anda" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="gender">Jenis Kelamin</label>
+                <select id="gender" required>
+                    <option value="" disabled selected>Pilih Jenis Kelamin</option>
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="sekolah">Asal Sekolah</label>
+                <input type="text" id="sekolah" placeholder="Masukkan asal sekolah SD/MI" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="whatsapp">Nomor WhatsApp</label>
+                <input type="text" id="whatsapp" placeholder="Contoh: 08123456789" required>
+            </div>
+            
+            <button type="submit" class="btn">Mulai Tes</button>
+        </form>
+    </div>
+
+    <div id="quiz-card" class="card hidden">
+        <div class="quiz-header">
+            <div class="q-count">Soal <span id="current-q-num">1</span> dari 20</div>
+            <div class="timer" id="timer-display">30:00</div>
+        </div>
+        
+        <div class="progress-container">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+
+        <div id="category-tag" class="category-tag">Kategori</div>
+        <div id="question-text" class="question-text">Memuat pertanyaan...</div>
+        
+        <ul class="options-list">
+            <li class="option-item" onclick="selectOption('A')">
+                <span class="option-prefix">A.</span> <span id="opt-A">Pilihan A</span>
+            </li>
+            <li class="option-item" onclick="selectOption('B')">
+                <span class="option-prefix">B.</span> <span id="opt-B">Pilihan B</span>
+            </li>
+            <li class="option-item" onclick="selectOption('C')">
+                <span class="option-prefix">C.</span> <span id="opt-C">Pilihan C</span>
+            </li>
+            <li class="option-item" onclick="selectOption('D')">
+                <span class="option-prefix">D.</span> <span id="opt-D">Pilihan D</span>
+            </li>
+        </ul>
+
+        <div class="quiz-footer">
+            <button id="btn-prev" class="btn btn-secondary" onclick="prevQuestion()" disabled>Sebelumnya</button>
+            <button id="btn-next" class="btn" onclick="nextQuestion()">Selanjutnya</button>
+            <button id="btn-submit" class="btn hidden" onclick="checkCompletionAndSubmit()" style="background-color: #1976d2;">Selesai</button>
+        </div>
+    </div>
+
+    <div id="result-card" class="card hidden">
+        <h2>HASIL TES ONLINE</h2>
+        <div class="subtitle">SPMB SMP IT AL HUDA</div>
+        
+        <div class="score-box">
+            <div class="score-num" id="res-score">0</div>
+            <div class="score-status" id="res-status">CUKUP</div>
+        </div>
+
+        <div class="result-info">
+            <div class="result-row"><strong>Nama Peserta:</strong> <span id="res-nama">-</span></div>
+            <div class="result-row"><strong>Jenis Kelamin:</strong> <span id="res-gender">-</span></div>
+            <div class="result-row"><strong>Asal Sekolah:</strong> <span id="res-sekolah">-</span></div>
+            <div class="result-row"><strong>No. WhatsApp:</strong> <span id="res-wa">-</span></div>
+            <div class="result-row"><strong>Jawaban Benar:</strong> <span id="res-benar">0</span></div>
+            <div class="result-row"><strong>Jawaban Salah:</strong> <span id="res-salah">0</span></div>
+            <div class="result-row"><strong>Persentase:</strong> <span id="res-persen">0%</span></div>
+        </div>
+
+        <button class="btn btn-wa" onclick="sendToWhatsApp()">
+            <svg style="width:24px;height:24px" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.5 2 2 6.5 2 12C2 13.63 2.4 15.24 3.17 16.68L1.05 23L7.54 21.3C8.93 22.06 10.47 22.45 12.04 22.45C17.57 22.45 22.07 17.95 22.07 12.41C22.07 9.73 21.03 7.22 19.14 5.33C17.25 3.44 14.74 2 12.04 2M12.04 3.65C14.39 3.65 16.59 4.57 18.25 6.24C19.92 7.9 20.84 10.11 20.84 12.45C20.84 17.3 16.89 21.25 12.04 21.25C10.66 21.25 9.3 20.9 8.1 20.2L7.72 20L3.86 21L4.88 17.24L4.65 16.87C3.89 15.66 3.5 14.26 3.5 12.82C3.5 7.95 7.45 4 12.3 4" /></svg>
+            Kirim Hasil ke Panitia
+        </button>
+    </div>
+
+    <script>
+        // 1. DATA SOAL (20 Soal Proporsional dari 8 Kategori Tingkat Mudah)
+        const questions = [
+            {
+                category: "Tes Literasi",
+                question: "Ide pokok dari sebuah paragraf biasanya terletak pada...",
+                options: { A: "Kalimat utama", B: "Kalimat penjelas", C: "Kesimpulan saja", D: "Kata kunci" },
+                correct: "A"
+            },
+            {
+                category: "Tes Literasi",
+                question: "Persamaan kata atau sinonim yang paling tepat untuk kata 'Pakar' adalah...",
+                options: { A: "Pemula", B: "Ahli", C: "Peneliti", D: "Pengajar" },
+                correct: "B"
+            },
+            {
+                category: "Tes Literacy",
+                question: "Lawan kata atau antonim yang tepat untuk kata 'Gembira' adalah...",
+                options: { A: "Senang", B: "Tawa", C: "Sedih", D: "Bahagia" },
+                correct: "C"
+            },
+            {
+                category: "Tes Numerasi",
+                question: "Berapakah hasil perhitungan matematika dari 15 ditambah 4 kemudian dikali 2?",
+                options: { A: "38", B: "23", C: "30", D: "26" },
+                correct: "B" // Sesuai urutan operasi kabataku: 15 + (4 * 2) = 23
+            },
+            {
+                category: "Tes Numerasi",
+                question: "Sebuah toko memberikan diskon 10% untuk buku seharga Rp 50.000. Berapa potongan harga yang didapat?",
+                options: { A: "Rp 1.000", B: "Rp 5.000", C: "Rp 10.000", D: "Rp 15.000" },
+                correct: "B"
+            },
+            {
+                category: "Tes Numerasi",
+                question: "Jika sebuah segitiga memiliki alas 10 cm dan tinggi 6 cm, berapakah luas segitiga tersebut?",
+                options: { A: "60 cm²", B: "30 cm²", C: "16 cm²", D: "20 cm²" },
+                correct: "B"
+            },
+            {
+                category: "Tes Penalaran Logis",
+                question: "Jika hari ini hujan, maka jalanan basah. Hari ini hujan. Kesimpulan yang sah adalah...",
+                options: { A: "Jalanan kering", B: "Jalanan basah", C: "Hari tidak hujan", D: "Matahari bersinar" },
+                correct: "B"
+            },
+            {
+                category: "Tes Penalaran Logis",
+                question: "Semua siswa SMP memakai seragam putih biru. Andi adalah seorang siswa SMP. Kesimpulannya adalah...",
+                options: { A: "Andi memakai baju bebas", B: "Andi tidak memakai seragam", C: "Andi memakai seragam putih biru", D: "Andi belum membeli seragam" },
+                correct: "C"
+            },
+            {
+                category: "Tes Penalaran Verbal",
+                question: "Mobil : Bensin = Manusia : ...",
+                options: { A: "Makanan", B: "Rumah", C: "Pakaian", D: "Kendaraan" },
+                correct: "A"
+            },
+            {
+                category: "Tes Penalaran Verbal",
+                question: "Gigi : Mengunyah = Mata : ...",
+                options: { A: "Mendengar", B: "Melihat", C: "Berbicara", D: "Berjalan" },
+                correct: "B"
+            },
+            {
+                category: "Tes Potensi Akademik (TPA)",
+                question: "Lanjutkan deret angka berikut: 2, 4, 8, 16, ...",
+                options: { A: "20", B: "24", C: "32", D: "64" },
+                correct: "C"
+            },
+            {
+                category: "Tes Potensi Akademik (TPA)",
+                question: "Lanjutkan pola huruf berikut: A, C, E, G, ...",
+                options: { A: "H", B: "I", C: "J", D: "K" },
+                correct: "B"
+            },
+            {
+                category: "Tes Potensi Akademik (TPA)",
+                question: "Manakah kata yang tidak termasuk dalam kelompoknya?",
+                options: { A: "Meja", B: "Kursi", C: "Lemari", D: "Kucing" },
+                correct: "D"
+            },
+            {
+                category: "Tes Pengetahuan Umum",
+                question: "Apakah nama ibukota dari Provinsi Lampung?",
+                options: { A: "Metro", B: "Bandar Lampung", C: "Kalianda", D: "Kotabumi" },
+                correct: "B"
+            },
+            {
+                category: "Tes Pengetahuan Umum",
+                question: "Apakah dasar negara Republik Indonesia?",
+                options: { A: "UUD 1945", B: "Pancasila", C: "Bhinneka Tunggal Ika", D: "Burung Garuda" },
+                correct: "B"
+            },
+            {
+                category: "Tes Pengetahuan Umum",
+                question: "Siapakah Presiden pertama Republik Indonesia?",
+                options: { A: "Drs. Moh. Hatta", B: "Ir. Soekarno", C: "Soeharto", D: "Joko Widodo" },
+                correct: "B"
+            },
+            {
+                category: "Tes Pendidikan Agama Islam (PAI)",
+                question: "Ada berapakah jumlah rukun Islam?",
+                options: { A: "4", B: "5", C: "6", D: "7" },
+                correct: "B"
+            },
+            {
+                category: "Tes Pendidikan Agama Islam (PAI)",
+                question: "Kitab suci yang diturunkan kepada Nabi Muhammad SAW adalah...",
+                options: { A: "Taurat", B: "Zabur", C: "Injil", D: "Al-Qur'an" },
+                correct: "D"
+            },
+            {
+                category: "Tes Bahasa Inggris Dasar",
+                question: "What is the English word for 'Buku'?",
+                options: { A: "Pencil", B: "Eraser", C: "Book", D: "Bag" },
+                correct: "C"
+            },
+            {
+                category: "Tes Bahasa Inggris Dasar",
+                question: "Complete the sentence: 'Good morning, how are you?' - 'I ... fine, thank you.'",
+                options: { A: "is", B: "am", C: "are", D: "was" },
+                correct: "B"
+            }
+        ];
+
+        // 2. STATE APLIKASI
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let timerInterval = null;
+        let timeLeft = 30 * 60; // 30 Menit dalam detik
+        let participantData = {};
+
+        // 3. FUNGSI MEMULAI TES
+        function startQuiz() {
+            // Mengambil input data identitas
+            participantData.nama = document.getElementById('nama').value.trim();
+            participantData.gender = document.getElementById('gender').value;
+            participantData.sekolah = document.getElementById('sekolah').value.trim();
+            participantData.whatsapp = document.getElementById('whatsapp').value.trim();
+
+            // Pindah halaman ke menu Tes
+            document.getElementById('auth-card').classList.add('hidden');
+            document.getElementById('quiz-card').classList.remove('hidden');
+
+            // Set up tampilan soal pertama & mulai timer
+            renderQuestion();
+            startTimer();
+        }
+
+        // 4. FUNGSI TIMER HINGGA SELESAI OTOMATIS
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                
+                let minutes = Math.floor(timeLeft / 60);
+                let seconds = timeLeft % 60;
+
+                // Format tampilan dua digit (00:00)
+                minutes = minutes < 10 ? '0' + minutes : minutes;
+                seconds = seconds < 10 ? '0' + seconds : seconds;
+
+                document.getElementById('timer-display').innerText = `${minutes}:${seconds}`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Waktu pengerjaan tes telah habis! Aplikasi akan otomatis menyimpan hasil Anda.");
+                    calculateAndShowResult();
+                }
+            }, 1000);
+        }
+
+        // 5. RENDER SOAL BERDASARKAN INDEX AKTIF
+        function renderQuestion() {
+            const currentQuestion = questions[currentQuestionIndex];
+            
+            // Perbarui teks, nomor, kategori, dan progress bar
+            document.getElementById('current-q-num').innerText = currentQuestionIndex + 1;
+            document.getElementById('category-tag').innerText = currentQuestion.category;
+            document.getElementById('question-text').innerText = currentQuestion.question;
+            
+            document.getElementById('opt-A').innerText = currentQuestion.options.A;
+            document.getElementById('opt-B').innerText = currentQuestion.options.B;
+            document.getElementById('opt-C').innerText = currentQuestion.options.C;
+            document.getElementById('opt-D').innerText = currentQuestion.options.D;
+
+            // Reset status kelas terpilih di semua pilihan opsi jawaban
+            const optionItems = document.querySelectorAll('.option-item');
+            optionItems.forEach(item => item.classList.remove('selected'));
+
+            // Tandai jika pengguna sudah menjawab soal ini sebelumnya
+            const savedAnswer = userAnswers[currentQuestionIndex];
+            if (savedAnswer) {
+                const activeIndex = ['A', 'B', 'C', 'D'].indexOf(savedAnswer);
+                if (activeIndex !== -1) {
+                    optionItems[activeIndex].classList.add('selected');
+                }
+            }
+
+            // Atur fungsionalitas visual tombol navigasi bawah
+            document.getElementById('btn-prev').disabled = currentQuestionIndex === 0;
+            
+            if (currentQuestionIndex === questions.length - 1) {
+                document.getElementById('btn-next').classList.add('hidden');
+                document.getElementById('btn-submit').classList.remove('hidden');
+            } else {
+                document.getElementById('btn-next').classList.remove('hidden');
+                document.getElementById('btn-submit').classList.add('hidden');
+            }
+
+            // Update Progress Bar %
+            const progressPercent = ((currentQuestionIndex) / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+        }
+
+        // 6. EVENT PEMILIHAN JAWABAN OPSI
+        function selectOption(letter) {
+            userAnswers[currentQuestionIndex] = letter;
+            
+            // Ganti highlight active secara real-time pada UI opsi
+            const optionItems = document.querySelectorAll('.option-item');
+            optionItems.forEach(item => item.classList.remove('selected'));
+            
+            const activeIndex = ['A', 'B', 'C', 'D'].indexOf(letter);
+            optionItems[activeIndex].classList.add('selected');
+
+            // Perbarui progress bar jika jawaban terisi
+            const answeredCount = userAnswers.filter(ans => ans !== null).length;
+            const progressPercent = (answeredCount / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+        }
+
+        // 7. NAVIGASI TOMBOL
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        // 8. VALIDASI INPUT JAWABAN SEBELUM SUBMIT
+        function checkCompletionAndSubmit() {
+            const unanswered = [];
+            for (let i = 0; i < userAnswers.length; i++) {
+                if (userAnswers[i] === null) {
+                    unanswered.push(i + 1);
+                }
+            }
+
+            if (unanswered.length > 0) {
+                alert(`Anda belum menjawab semua soal. Silakan periksa kembali nomor: ${unanswered.join(', ')}`);
+            } else {
+                if (confirm("Apakah Anda yakin telah menyelesaikan seluruh soal dan ingin mengirimkan jawaban?")) {
+                    clearInterval(timerInterval);
+                    calculateAndShowResult();
+                }
+            }
+        }
+
+        // 9. KALKULASI SKOR AKHIR DAN KETERANGAN
+        let globalFinalResults = {}; // Untuk menyimpan hasil kalkulasi global yang dikirim ke WA
+
+        function calculateAndShowResult() {
+            let totalCorrect = 0;
+            let totalWrong = 0;
+
+            questions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.correct) {
+                    totalCorrect++;
+                } else {
+                    totalWrong++;
+                }
+            });
+
+            // Penghitungan Skor Skala 0-100 dan Persentase %
+            const score = Math.round((totalCorrect / questions.length) * 100);
+            const percentage = (totalCorrect / questions.length) * 100;
+
+            // Klasifikasi Keterangan Predikat Nilai Kelulusan
+            let status = "";
+            let statusClass = "";
+            if (score >= 85) {
+                status = "Sangat Baik";
+                statusClass = "status-sangat-baik";
+            } else if (score >= 70) {
+                status = "Baik";
+                statusClass = "status-baik";
+            } else if (score >= 55) {
+                status = "Cukup";
+                statusClass = "status-cukup";
+            } else {
+                status = "Perlu Pembinaan";
+                statusClass = "status-pembinaan";
+            }
+
+            // Simpan hasil ke global object untuk integrasi WhatsApp API
+            globalFinalResults = {
+                score: score,
+                correct: totalCorrect,
+                wrong: totalWrong,
+                percentage: percentage,
+                status: status
+            };
+
+            // Masukkan data hasil ke DOM UI HTML komponen
+            document.getElementById('res-nama').innerText = participantData.nama;
+            document.getElementById('res-gender').innerText = participantData.gender;
+            document.getElementById('res-sekolah').innerText = participantData.sekolah;
+            document.getElementById('res-wa').innerText = participantData.whatsapp;
+            
+            document.getElementById('res-score').innerText = score;
+            document.getElementById('res-status').innerText = status;
+            document.getElementById('res-status').className = `score-status ${statusClass}`;
+            document.getElementById('res-benar').innerText = totalCorrect;
+            document.getElementById('res-salah').innerText = totalWrong;
+            document.getElementById('res-persen').innerText = `${percentage}%`;
+
+            // Tukar tampilan halaman aktif ke Menu Hasil Akhir
+            document.getElementById('quiz-card').classList.add('hidden');
+            document.getElementById('result-card').classList.remove('hidden');
+        }
+
+        // 10. GENERATE DAN REDIRECT LINK WHATSAPP PANITIA
+        function sendToWhatsApp() {
+            const targetPhone = "6283198636463";
+            
+            // Susunan teks sesuai format yang diminta user
+            const message = `TES ONLINE SPMB SMP IT AL HUDA
+Nama: ${participantData.nama}
+Jenis Kelamin: ${participantData.gender}
+Asal Sekolah: ${participantData.sekolah}
+No. WhatsApp: ${participantData.whatsapp}
+
+Hasil Tes
+Nilai: ${globalFinalResults.score}
+Benar: ${globalFinalResults.correct}
+Salah: ${globalFinalResults.wrong}
+Persentase: ${globalFinalResults.percentage}%
+Keterangan: ${globalFinalResults.status}
+
+Terima kasih.`;
+
+            // Mengonversi teks string biasa menjadi format URI aman internet
+            const encodedMessage = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${targetPhone}?text=${encodedMessage}`;
+            
+            // Membuka tab/aplikasi WhatsApp langsung di perangkat
+            window.open(waUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
